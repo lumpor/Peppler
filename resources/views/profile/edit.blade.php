@@ -43,6 +43,20 @@
                 </div>
             </div>
 
+            <h2 style="margin-top:24px">cXML identity <span style="font-weight:400;color:var(--muted)">(Ariba/Coupa buyers)</span></h2>
+            <div class="row">
+                <div>
+                    <label for="cxml_domain">cXML domain</label>
+                    <input id="cxml_domain" name="cxml_domain" value="{{ old('cxml_domain', $merchant->cxml_domain) }}" placeholder="DUNS / NetworkId">
+                </div>
+                <div>
+                    <label for="cxml_identity">cXML identity</label>
+                    <input id="cxml_identity" name="cxml_identity" value="{{ old('cxml_identity', $merchant->cxml_identity) }}">
+                </div>
+            </div>
+            <label for="cxml_shared_secret">cXML shared secret</label>
+            <input id="cxml_shared_secret" name="cxml_shared_secret" value="{{ old('cxml_shared_secret', $merchant->cxml_shared_secret) }}">
+
             <div style="margin-top:22px">
                 <button type="submit">Save changes</button>
             </div>

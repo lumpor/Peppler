@@ -42,19 +42,23 @@ Content-Type: application/json
     }
   ]
 }</pre>
-        <p class="muted">Swap <code>oci</code> for <code>peppol</code> to get a PEPPOL BIS PunchOut 3.0 Catalogue instead.</p>
+        <p class="muted">Swap <code>oci</code> for <code>peppol</code> (PEPPOL BIS PunchOut 3.0 Catalogue) or <code>cxml</code> (a cXML PunchOutOrderMessage for Ariba/Coupa). cXML returns a <code>cxml</code> XML string instead of a <code>fields</code> map.</p>
     </div>
 
     <div class="card">
         <h2>2. Brokered flow (optional)</h2>
-        <p class="muted">Point the procurement system's punch-out setup at:</p>
-        <pre>{{ url('/punchout/'.$merchant->public_id.'/setup/oci') }}
-{{ url('/punchout/'.$merchant->public_id.'/setup/peppol') }}</pre>
+        <p class="muted">Point the procurement system's punch-out login at:</p>
+        <pre>{{ url('/punchout/'.$merchant->public_id.'/login/oci') }}
+{{ url('/punchout/'.$merchant->public_id.'/login/peppol') }}
+{{ url('/punchout/'.$merchant->public_id.'/login/cxml') }}</pre>
         <p class="muted">
-            We capture the return URL and redirect the buyer to your storefront
+            OCI and PEPPOL use a single login call — we capture the return URL and
+            redirect the buyer to your storefront
             (<code>{{ $merchant->storefront_url ?: 'set a storefront URL in Settings' }}</code>)
-            with a <code>punchout_session</code> token. At checkout, your shop posts the basket to
-            <code>{{ url('/punchout/checkout/{token}') }}</code> and we return it to the procurement system.
+            with a <code>punchout_session</code> token. cXML instead does its
+            PunchOutSetupRequest/Response handshake at the same URL. At checkout, your shop
+            posts the basket to <code>{{ url('/punchout/checkout/{token}') }}</code> and we
+            return it to the procurement system.
         </p>
         <a class="btn btn-secondary" href="{{ route('profile.edit') }}" style="text-decoration:none">Edit settings</a>
     </div>

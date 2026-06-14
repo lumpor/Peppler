@@ -37,15 +37,15 @@ Route::middleware('auth')->group(function () {
 |--------------------------------------------------------------------------
 | Brokered punch-out flow (optional)
 |--------------------------------------------------------------------------
-| The procurement system's setup request and the storefront's checkout both
+| The procurement system's login request and the storefront's checkout both
 | live here. They are public endpoints — the merchant is identified by their
 | public id, the buyer by an unguessable session token — so they're excluded
 | from CSRF in bootstrap/app.php.
 */
 
-Route::match(['get', 'post'], 'punchout/{merchant:public_id}/setup/{protocol}', [PunchoutSessionController::class, 'setup'])
-    ->whereIn('protocol', ['oci', 'peppol'])
-    ->name('punchout.setup');
+Route::match(['get', 'post'], 'punchout/{merchant:public_id}/login/{protocol}', [PunchoutSessionController::class, 'login'])
+    ->whereIn('protocol', ['oci', 'peppol', 'cxml'])
+    ->name('punchout.login');
 
 Route::post('punchout/checkout/{token}', [PunchoutSessionController::class, 'checkout'])
     ->name('punchout.checkout');

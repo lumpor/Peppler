@@ -34,9 +34,10 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
-            'options' => extension_loaded('pdo_mysql') ? array_filter([
-                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
-            ]) : [],
+            // A MySQL SSL CA bundle can be wired in here when deploying against
+            // managed MySQL. The old PDO::MYSQL_ATTR_SSL_CA constant is omitted
+            // because referencing it is deprecated on PHP 8.5.
+            'options' => [],
         ],
 
         'pgsql' => [

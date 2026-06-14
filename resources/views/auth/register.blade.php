@@ -54,6 +54,20 @@
                 </div>
             </div>
 
+            <h2 style="margin-top:24px">cXML identity <span style="font-weight:400;color:var(--muted)">(optional — for Ariba/Coupa buyers)</span></h2>
+            <div class="row">
+                <div>
+                    <label for="cxml_domain">cXML domain</label>
+                    <input id="cxml_domain" name="cxml_domain" value="{{ old('cxml_domain', 'DUNS') }}" placeholder="DUNS / NetworkId">
+                </div>
+                <div>
+                    <label for="cxml_identity">cXML identity</label>
+                    <input id="cxml_identity" name="cxml_identity" value="{{ old('cxml_identity') }}" placeholder="your supplier id">
+                </div>
+            </div>
+            <label for="cxml_shared_secret">cXML shared secret (validates incoming setup requests)</label>
+            <input id="cxml_shared_secret" name="cxml_shared_secret" value="{{ old('cxml_shared_secret') }}">
+
             <div style="margin-top:22px">
                 <button type="submit">Create account</button>
             </div>

@@ -30,12 +30,16 @@ class Merchant extends Authenticatable
         'seller_endpoint_scheme',
         'default_currency',
         'storefront_url',
+        'cxml_domain',
+        'cxml_identity',
+        'cxml_shared_secret',
     ];
 
     protected $hidden = [
         'password',
         'api_key',
         'remember_token',
+        'cxml_shared_secret',
     ];
 
     protected function casts(): array

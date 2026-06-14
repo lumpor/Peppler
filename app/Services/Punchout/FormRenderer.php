@@ -2,6 +2,7 @@
 
 namespace App\Services\Punchout;
 
+use App\Services\Punchout\CxmlFormatter;
 use Illuminate\Support\HtmlString;
 
 /**
@@ -39,6 +40,23 @@ class FormRenderer
         $inputs = $this->hiddenInputs($fields)->toHtml();
         $action = e($returnUrl);
 
+        return $this->wrapAutoSubmit($action, $inputs);
+    }
+
+    /**
+     * Auto-submitting page that posts a cXML PunchOutOrderMessage back to the
+     * BrowserFormPost URL in the hidden "cXML-urlencoded" field. e() escapes the
+     * document for the attribute (" -> &quot;, & -> &amp;) as the spec requires.
+     */
+    public function cxmlAutoSubmitPage(string $returnUrl, string $cxmlDocument): string
+    {
+        $input = sprintf('<input type="hidden" name="%s" value="%s">', CxmlFormatter::POST_FIELD, e($cxmlDocument));
+
+        return $this->wrapAutoSubmit(e($returnUrl), $input);
+    }
+
+    private function wrapAutoSubmit(string $action, string $inputs): string
+    {
         return <<<HTML
         <!DOCTYPE html>
         <html lang="en">

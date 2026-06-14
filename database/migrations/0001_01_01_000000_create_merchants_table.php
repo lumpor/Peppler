@@ -28,6 +28,11 @@ return new class extends Migration
             $table->string('default_currency', 3)->default('EUR');
             $table->string('storefront_url')->nullable();
 
+            // cXML supplier identity (Ariba / Coupa / Jaggaer buyers).
+            $table->string('cxml_domain')->default('DUNS');     // From/To Credential @domain
+            $table->string('cxml_identity')->nullable();        // our supplier Identity
+            $table->string('cxml_shared_secret')->nullable();   // validates inbound setup requests
+
             $table->timestamps();
         });
     }

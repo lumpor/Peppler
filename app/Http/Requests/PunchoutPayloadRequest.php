@@ -25,12 +25,19 @@ class PunchoutPayloadRequest extends FormRequest
      */
     public function rules(): array
     {
+        // The buyer name/org_number are required for OCI & PEPPOL, but not for
+        // cXML (which carries the buyer as Credentials), nor on the brokered
+        // checkout route — there the protocol lives on the session, not the
+        // URL, so we can't tell it apart here and don't hard-require the buyer.
+        $protocol      = $this->route('protocol');
+        $buyerRequired = $protocol !== null && $protocol !== 'cxml';
+
         return [
             'currency' => ['nullable', 'string', 'size:3'],
 
-            'buyer'             => ['required', 'array'],
-            'buyer.name'        => ['required', 'string', 'max:255'],
-            'buyer.org_number'  => ['required', 'string', 'max:64'],
+            'buyer'             => [$buyerRequired ? 'required' : 'nullable', 'array'],
+            'buyer.name'        => [$buyerRequired ? 'required' : 'nullable', 'string', 'max:255'],
+            'buyer.org_number'  => [$buyerRequired ? 'required' : 'nullable', 'string', 'max:64'],
             'buyer.scheme'      => ['nullable', 'string', 'max:16'],
             'buyer.vat_code'    => ['nullable', 'string', 'max:16'],
             'buyer.vat_percent' => ['nullable', 'numeric'],

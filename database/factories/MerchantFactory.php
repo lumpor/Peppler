@@ -26,6 +26,9 @@ class MerchantFactory extends Factory
             'seller_endpoint_scheme' => '0007',
             'default_currency'       => 'EUR',
             'storefront_url'         => 'https://shop.example.com/punchout',
+            'cxml_domain'            => 'DUNS',
+            'cxml_identity'          => (string) fake()->numerify('#########'),
+            'cxml_shared_secret'     => null,
         ];
     }
 }

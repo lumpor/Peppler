@@ -27,6 +27,9 @@ class RegisterController extends Controller
             'seller_endpoint_scheme' => ['required', 'string', 'max:16'],
             'default_currency'       => ['required', 'string', 'size:3'],
             'storefront_url'         => ['nullable', 'url'],
+            'cxml_domain'            => ['nullable', 'string', 'max:64'],
+            'cxml_identity'          => ['nullable', 'string', 'max:255'],
+            'cxml_shared_secret'     => ['nullable', 'string', 'max:255'],
         ]);
 
         $merchant = new Merchant($data);

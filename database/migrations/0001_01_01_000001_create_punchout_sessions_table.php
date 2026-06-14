@@ -24,6 +24,11 @@ return new class extends Migration
             // PEPPOL.
             $table->string('buyer_id')->nullable();
 
+            // cXML: the operation and the From/To/Sender credentials captured
+            // from the PunchOutSetupRequest, echoed back in the order message.
+            $table->string('operation')->nullable();
+            $table->json('credentials')->nullable();
+
             // Optionally captured buyer identity.
             $table->string('buyer_org_number')->nullable();
             $table->string('buyer_name')->nullable();

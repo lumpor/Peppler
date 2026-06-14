@@ -33,6 +33,8 @@ class PunchoutSession extends Model
         'okcode',
         'caller',
         'buyer_id',
+        'operation',
+        'credentials',
         'buyer_org_number',
         'buyer_name',
         'expires_at',
@@ -41,7 +43,8 @@ class PunchoutSession extends Model
     protected function casts(): array
     {
         return [
-            'expires_at' => 'datetime',
+            'expires_at'  => 'datetime',
+            'credentials' => 'array',
         ];
     }
 
@@ -58,16 +61,5 @@ class PunchoutSession extends Model
     public function isExpired(): bool
     {
         return $this->expires_at !== null && $this->expires_at->isPast();
-    }
-
-    /** Session params consumed by the OCI formatter. */
-    public function ociSessionParams(): array
-    {
-        return [
-            'buyer_cookie' => $this->buyer_cookie,
-            'okcode'       => $this->okcode,
-            'target'       => $this->target,
-            'caller'       => $this->caller,
-        ];
     }
 }

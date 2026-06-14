@@ -20,7 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // The procurement system and storefront POST to these endpoints from
         // outside our session, so they can't carry a CSRF token.
         $middleware->validateCsrfTokens(except: [
-            'punchout/*/setup/*',
+            'punchout/*/login/*',
             'punchout/checkout/*',
         ]);
     })

@@ -70,12 +70,50 @@ class PunchoutApiTest extends TestCase
             ->assertJsonPath('fields.return_object_mime', 'application/xml');
     }
 
+    public function test_it_returns_a_cxml_order_message(): void
+    {
+        $merchant = Merchant::factory()->create();
+
+        $this->withHeaders(['X-API-Key' => $merchant->api_key])
+            ->postJson('/api/v1/punchout/cxml/payload', [
+                'currency'     => 'USD',
+                'buyer_cookie' => 'cookie-xyz',
+                'lines'        => [[
+                    'description' => 'Swingline 747 Stapler',
+                    'item_number' => 'ART-001',
+                    'unit_price'  => 22.43,
+                    'quantity'    => 1,
+                    'unspsc'      => '44121615',
+                ]],
+            ])
+            ->assertOk()
+            ->assertJsonPath('protocol', 'cxml')
+            ->assertJsonFragment(['protocol' => 'cxml']);
+    }
+
+    public function test_cxml_does_not_require_buyer_name(): void
+    {
+        $merchant = Merchant::factory()->create();
+
+        // OCI would 422 without buyer.name; cXML must not.
+        $this->withHeaders(['X-API-Key' => $merchant->api_key])
+            ->postJson('/api/v1/punchout/cxml/payload', [
+                'lines' => [[
+                    'description' => 'Widget',
+                    'item_number' => 'ART-001',
+                    'unit_price'  => 1.00,
+                    'quantity'    => 1,
+                ]],
+            ])
+            ->assertOk();
+    }
+
     public function test_unknown_protocol_is_404(): void
     {
         $merchant = Merchant::factory()->create();
 
         $this->withHeaders(['X-API-Key' => $merchant->api_key])
-            ->postJson('/api/v1/punchout/cxml/payload', $this->payload())
+            ->postJson('/api/v1/punchout/xcbl/payload', $this->payload())
             ->assertStatus(404);
     }
 }
