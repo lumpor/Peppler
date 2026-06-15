@@ -61,18 +61,38 @@ POST /punchout/checkout/{token}                        # storefront posts the ba
 ```
 OCI/PEPPOL redirect the buyer to the storefront; cXML performs its PunchOutSetupRequest/Response handshake.
 
-### PEPPOL e-invoicing
+### PEPPOL documents (e-invoicing & ordering)
 
 ```
-POST /api/v1/invoices/peppol            # → UBL Invoice XML (BIS Billing 3.0)
-POST /api/v1/invoices/peppol?format=base64
+POST /api/v1/invoices/peppol            # UBL Invoice        (BIS Billing 3.0)
+POST /api/v1/credit-notes/peppol        # UBL CreditNote     (BIS Billing 3.0, type 381)
+POST /api/v1/orders/peppol              # UBL Order          (BIS Ordering 3.0)
+POST /api/v1/order-responses/peppol     # UBL OrderResponse  (BIS Ordering 3.0)
+# add ?format=base64 to any for a JSON body ready to hand to an Access Point
+# add ?send=true to the invoice endpoint to transmit via the configured Access Point
 ```
-Body: `{ number, issue_date?, due_date?, currency?, buyer{}, lines[], payment?, seller? }`. The seller defaults to the merchant's account identity.
+The seller/supplier defaults to the merchant's account identity; the buyer + lines come per request. A credit note takes a `billing_reference` (the invoice it credits); an order response takes a `response_code` (AP/RE/CA/AB) + `order_reference`.
+
+### Inbound purchase orders
+
+After a punch-out, the buyer's approved PO arrives as a separate document — a PEPPOL Order or a cXML OrderRequest. The Access Point delivers it here; PunchoutFrog parses both into one normalized shape the shop can act on.
+
+```
+POST /api/v1/inbound/documents       # raw UBL Order or cXML OrderRequest → parsed + stored
+GET  /api/v1/inbound/orders          # list received orders
+GET  /api/v1/inbound/orders/{id}     # one received order (normalized + raw payload)
+```
+
+### PEPPOL Access Point (transmission)
+
+PunchoutFrog generates documents; a certified Access Point transmits them. The AP is a swappable backend behind `App\Services\Peppol\AccessPoint\AccessPointClient`:
+- `PEPPOL_AP_DRIVER=log` (default) — a stub that logs, never transmits.
+- `PEPPOL_AP_DRIVER=http` + `PEPPOL_AP_BASE_URL`/`PEPPOL_AP_API_KEY` — `HttpAccessPoint`, a template to adapt to your provider's API.
 
 ## Architecture
 
 - `app/Services/Punchout/` — per-protocol drivers (`OciDriver`, `PeppolDriver`, `CxmlDriver`) behind a `PunchoutDriver` strategy + `ProtocolManager`. Wire formats live in the `*Formatter` classes. Add a protocol = add a driver.
-- `app/Services/Peppol/InvoiceFormatter.php` — PEPPOL BIS Billing 3.0 invoice builder.
+- `app/Services/Peppol/` — UBL document builders on a shared `UblWriter` base: `BillingWriter` → `InvoiceFormatter` + `CreditNoteFormatter`; `OrderFormatter`; `OrderResponseFormatter`. Plus `AccessPoint/` for transmission.
 
 ## Tests
 

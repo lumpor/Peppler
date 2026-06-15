@@ -54,6 +54,11 @@ class Merchant extends Authenticatable
         return $this->hasMany(PunchoutSession::class);
     }
 
+    public function receivedOrders(): HasMany
+    {
+        return $this->hasMany(ReceivedOrder::class);
+    }
+
     /**
      * Assign credentials for a brand-new merchant: a stable public id (used in
      * the procurement system's setup URL) and an API key. Call before saving.
