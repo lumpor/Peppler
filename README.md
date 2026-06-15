@@ -94,11 +94,16 @@ PunchoutFrog generates documents; a certified Access Point transmits them. The A
 - `app/Services/Punchout/` — per-protocol drivers (`OciDriver`, `PeppolDriver`, `CxmlDriver`) behind a `PunchoutDriver` strategy + `ProtocolManager`. Wire formats live in the `*Formatter` classes. Add a protocol = add a driver.
 - `app/Services/Peppol/` — UBL document builders on a shared `UblWriter` base: `BillingWriter` → `InvoiceFormatter` + `CreditNoteFormatter`; `OrderFormatter`; `OrderResponseFormatter`. Plus `AccessPoint/` for transmission.
 
+## Integrations
+
+- `integrations/woocommerce/punchoutfrog/` — reference **WooCommerce plugin**: captures the punch-out session, adds a "Transfer cart" button, and syncs inbound POs into WooCommerce orders. Written for PHP 7.4+ (WordPress compatibility). It's the shop-side mapper; the API does the document work.
+
 ## Tests
 
 ```bash
 php artisan test
 ```
+(The WooCommerce plugin is syntax-checked but needs a real WordPress/WooCommerce install to run.)
 
 ## PHP 8.5 note
 
