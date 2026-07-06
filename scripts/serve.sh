@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Local / container dev runner for PunchoutFrog (Linux / macOS).
+# Local / container dev runner for Peppler (Linux / macOS).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

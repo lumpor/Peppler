@@ -1,4 +1,4 @@
-# Local dev runner for PunchoutFrog (Windows).
+# Local dev runner for Peppler (Windows).
 # Brings the app up from a clean checkout, then starts the dev server.
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')

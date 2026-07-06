@@ -175,7 +175,7 @@ class CxmlFormatter
             // The order message travels through the browser, so we deliberately
             // omit SharedSecret here.
             if ($role === 'Sender') {
-                $roleEl->appendChild($this->el($dom, 'UserAgent', 'PunchoutFrog'));
+                $roleEl->appendChild($this->el($dom, 'UserAgent', 'Peppler'));
             }
             $header->appendChild($roleEl);
         }
@@ -290,7 +290,7 @@ class CxmlFormatter
 
     private function payloadId(): string
     {
-        return sprintf('%d.%d@punchoutfrog', time(), random_int(1000, 999999));
+        return sprintf('%d.%d@peppler', time(), random_int(1000, 999999));
     }
 
     /** @return array<string,string> */

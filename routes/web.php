@@ -2,18 +2,29 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MerchantProfileController;
+use App\Http\Controllers\PageController;
 use App\Http\Controllers\PunchoutSessionController;
 use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Public marketing site
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/', [PageController::class, 'home'])->name('home');
+Route::get('services', [PageController::class, 'services'])->name('services');
+Route::get('contact', [ContactController::class, 'show'])->name('contact');
+Route::post('contact', [ContactController::class, 'store'])->name('contact.store');
 
 /*
 |--------------------------------------------------------------------------
 | Merchant dashboard (web, session auth)
 |--------------------------------------------------------------------------
 */
-
-Route::redirect('/', '/dashboard');
 
 Route::middleware('guest')->group(function () {
     Route::get('register', [RegisterController::class, 'create'])->name('register');

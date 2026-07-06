@@ -6,7 +6,7 @@ return [
     |--------------------------------------------------------------------------
     | Access Point
     |--------------------------------------------------------------------------
-    | PunchoutFrog hands finished UBL documents to a certified PEPPOL Access
+    | Peppler hands finished UBL documents to a certified PEPPOL Access
     | Point for transmission. The driver selects the implementation:
     |   - log:  LoggingAccessPoint  (stub — logs only, never transmits)
     |   - http: HttpAccessPoint     (template for a real provider's REST API)

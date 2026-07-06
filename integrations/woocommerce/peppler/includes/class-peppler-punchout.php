@@ -2,19 +2,19 @@
 /**
  * Punch-out front end: capture the session token when the buyer lands from the
  * procurement system, and replace checkout with a "Transfer cart" button that
- * posts the cart to PunchoutFrog (which returns it to the procurement system).
+ * posts the cart to Peppler (which returns it to the procurement system).
  */
 
 defined('ABSPATH') || exit;
 
-class PF_Punchout
+class Peppler_Punchout
 {
-    const SESSION_KEY = 'punchoutfrog_session';
+    const SESSION_KEY = 'peppler_session';
 
-    /** @var PF_Settings */
+    /** @var Peppler_Settings */
     private $settings;
 
-    /** @var PF_Client */
+    /** @var Peppler_Client */
     private $client;
 
     public function __construct($settings, $client)
@@ -52,7 +52,7 @@ class PF_Punchout
             return;
         }
 
-        echo '<form method="post" action="' . esc_url($this->client->checkout_url($token)) . '" class="punchoutfrog-transfer">';
+        echo '<form method="post" action="' . esc_url($this->client->checkout_url($token)) . '" class="peppler-transfer">';
 
         if ($this->settings->buyer_name() !== '') {
             echo '<input type="hidden" name="buyer[name]" value="' . esc_attr($this->settings->buyer_name()) . '">';
@@ -73,7 +73,7 @@ class PF_Punchout
         }
 
         echo '<button type="submit" class="button alt">'
-            . esc_html__('Transfer cart to procurement system', 'punchoutfrog')
+            . esc_html__('Transfer cart to procurement system', 'peppler')
             . '</button>';
         echo '</form>';
     }
@@ -86,7 +86,7 @@ class PF_Punchout
     }
 
     /**
-     * Map the WooCommerce cart to PunchoutFrog's `lines` shape.
+     * Map the WooCommerce cart to Peppler's `lines` shape.
      *
      * @return array<int,array<string,mixed>>
      */

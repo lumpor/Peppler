@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php -v)",
+      "Bash(composer --version)",
+      "Bash(laravel --version)",
+      "Bash(git rm *)",
+      "PowerShell($p = \\(Get-Command php -ErrorAction SilentlyContinue\\); if \\($p\\) { \"php path: \" + $p.Source }; \"PATH php dirs:\"; \\($env:Path -split ';'\\) | Where-Object { $_ -match 'php' }; \"--- choco ---\"; \\(Get-Command choco -ErrorAction SilentlyContinue\\).Source; \"--- scoop ---\"; \\(Get-Command scoop -ErrorAction SilentlyContinue\\).Source; \"--- winget ---\"; \\(Get-Command winget -ErrorAction SilentlyContinue\\).Source)",
+      "PowerShell(scoop install php 2>&1)",
+      "Bash(grep -riE \"php[0-9]*apache|LoadModule php|PHPIniDir|AddHandler.*php|SetHandler.*php|FcgidWrapper.*php|ScriptAlias.*php\" /c/xampp/apache/conf 2>/dev/null | grep -viE \"^\\\\s*#\" | head -20)",
+      "Bash(rm -f \"/c/Users/fabia/scoop/shims/c.cmd\")",
+      "Read(//c/Users/fabia/scoop/shims/**)",
+      "WebSearch",
+      "WebFetch(domain:xml.cxml.org)",
+      "WebFetch(domain:punchoutcommerce.com)",
+      "Bash([ -f \"$f\" ])",
+      "Bash(tr -d '\\\\000')",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:docs.peppol.eu)",
+      "Bash(git mv *)",
+      "PowerShell(Rename-Item -Path \"C:\\\\Users\\\\fabia\\\\Documents\\\\Repos\\\\PunchoutFrog\" -NewName \"Peppler\")",
+      "PowerShell(php artisan test --testsuite=Feature 2>&1)",
+      "PowerShell($env:Path = \"C:\\\\xampp\\\\php;$env:Path\"; php artisan test --filter=MarketingSiteTest 2>&1 | Select-Object -Last 50)",
+      "PowerShell($env:Path = \"C:\\\\xampp\\\\php;$env:Path\"; php -v; \"---\"; \\(Get-Command composer -ErrorAction SilentlyContinue\\).Source; Test-Path \"C:\\\\xampp\\\\php\\\\composer.phar\"; Test-Path \".\\\\composer.phar\")",
+      "Bash(powershell -NoProfile -Command \"Get-ChildItem 'C:\\\\Users\\\\fabia\\\\.claude\\\\projects\\\\C--Users-fabia-Documents-Repos-PunchoutFrog\\\\*.jsonl' | Select-Object Name, LastWriteTime, Length | Sort LastWriteTime\")",
+      "Bash(powershell -NoProfile -Command \"\\(Get-Content 'C:\\\\Users\\\\fabia\\\\.claude\\\\projects\\\\C--Users-fabia-Documents-Repos-PunchoutFrog\\\\6b4aaacc-bd42-46fc-b9c3-9aeddda89a8d.jsonl' | Measure-Object -Line\\).Lines\")",
+      "Bash(wc -l \"C:\\\\Users\\\\fabia\\\\.claude\\\\projects\\\\C--Users-fabia-Documents-Repos-PunchoutFrog\\\\6b4aaacc-bd42-46fc-b9c3-9aeddda89a8d.jsonl\" \"C:\\\\Users\\\\fabia\\\\.claude\\\\projects\\\\C--Users-fabia-Documents-Repos-PunchoutFrog\\\\1b2068c6-9985-468f-9c7d-25c330013647.jsonl\" \"C:\\\\Users\\\\fabia\\\\.claude\\\\projects\\\\C--Users-fabia-Documents-Repos-PunchoutFrog\\\\373f642d-ebe3-4f9d-b4da-60975ca6e1f9.jsonl\" \"C:\\\\Users\\\\fabia\\\\.claude\\\\projects\\\\C--Users-fabia-Documents-Repos-PunchoutFrog\\\\c1b1031f-f516-40a9-a819-93d09eba7604.jsonl\")",
+      "Bash(cd \"C:\\\\Users\\\\fabia\\\\.claude\\\\projects\\\\C--Users-fabia-Documents-Repos-PunchoutFrog\" && wc -l 6b4aaacc-bd42-46fc-b9c3-9aeddda89a8d.jsonl)",
+      "Read(//c/Users/fabia/.claude/projects/C--Users-fabia-Documents-Repos-PunchoutFrog/**)",
+      "Bash(python3 -c ' *)",
+      "Bash(python -c ' *)",
+      "PowerShell($env:Path = \"C:\\\\xampp\\\\php;$env:Path\"; foreach \\($f in @\\(\"peppler.php\",\"includes\\\\class-peppler-settings.php\",\"includes\\\\class-peppler-client.php\",\"includes\\\\class-peppler-punchout.php\",\"includes\\\\class-peppler-inbound.php\"\\)\\) { php -l \"C:\\\\Users\\\\fabia\\\\Documents\\\\Repos\\\\Peppler\\\\integrations\\\\woocommerce\\\\peppler\\\\$f\" })",
+      "PowerShell($lines = Get-Content 'C:\\\\Users\\\\fabia\\\\.claude\\\\projects\\\\C--Users-fabia-Documents-Repos-PunchoutFrog\\\\6b4aaacc-bd42-46fc-b9c3-9aeddda89a8d.jsonl'; $lines[174] | Out-File -Encoding utf8 \"$env:TEMP\\\\claude_line175.txt\"; $lines[238] | Out-File -Append -Encoding utf8 \"$env:TEMP\\\\claude_line175.txt\"; Write-Output \"done\")",
+      "WebFetch(domain:www.storecove.com)",
+      "WebFetch(domain:e-invoice.be)"
+    ]
+  }
+}

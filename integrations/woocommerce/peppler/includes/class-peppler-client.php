@@ -1,11 +1,11 @@
 <?php
 /**
- * Thin HTTP client for the PunchoutFrog API (uses the WordPress HTTP API).
+ * Thin HTTP client for the Peppler API (uses the WordPress HTTP API).
  */
 
 defined('ABSPATH') || exit;
 
-class PF_Client
+class Peppler_Client
 {
     /** @var string */
     private $base_url;
@@ -21,7 +21,7 @@ class PF_Client
 
     /**
      * The browser-facing checkout URL. The "Transfer cart" form posts straight
-     * to it so PunchoutFrog can return the auto-submit form that hands the cart
+     * to it so Peppler can return the auto-submit form that hands the cart
      * back to the procurement system from the buyer's own browser.
      */
     public function checkout_url($token)
@@ -60,7 +60,7 @@ class PF_Client
     private function get($path)
     {
         if ($this->base_url === '' || $this->api_key === '') {
-            return new WP_Error('punchoutfrog_unconfigured', __('PunchoutFrog API URL or key is not configured.', 'punchoutfrog'));
+            return new WP_Error('peppler_unconfigured', __('Peppler API URL or key is not configured.', 'peppler'));
         }
 
         $response = wp_remote_get($this->base_url . $path, array(
@@ -79,7 +79,7 @@ class PF_Client
         $body = json_decode(wp_remote_retrieve_body($response), true);
 
         if ($code < 200 || $code >= 300) {
-            return new WP_Error('punchoutfrog_http_error', sprintf(__('PunchoutFrog returned HTTP %d.', 'punchoutfrog'), $code));
+            return new WP_Error('peppler_http_error', sprintf(__('Peppler returned HTTP %d.', 'peppler'), $code));
         }
 
         return is_array($body) ? $body : array();

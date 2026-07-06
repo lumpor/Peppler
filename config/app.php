@@ -2,7 +2,7 @@
 
 return [
 
-    'name' => env('APP_NAME', 'PunchoutFrog'),
+    'name' => env('APP_NAME', 'Peppler'),
 
     'env' => env('APP_ENV', 'production'),
 

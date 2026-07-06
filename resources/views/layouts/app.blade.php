@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'PunchoutFrog')</title>
+    <title>@yield('title', 'Peppler')</title>
     <style>
         :root { --bg:#0f172a; --card:#ffffff; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --brand:#16a34a; --brand-d:#15803d; }
         * { box-sizing: border-box; }
@@ -38,7 +38,7 @@
 </head>
 <body>
     <header>
-        <span class="brand">🐸 PunchoutFrog</span>
+        <a class="brand" href="{{ route('home') }}" style="text-decoration:none">Peppler</a>
         <nav>
             @auth
                 <a href="{{ route('dashboard') }}">Dashboard</a>

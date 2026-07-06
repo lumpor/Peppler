@@ -1,6 +1,6 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "punchoutfrog/app",
+    "name": "peppler/app",
     "type": "project",
     "description": "Punch-out and PEPPOL integration service for web shops.",
     "keywords": ["laravel", "punchout", "oci", "peppol"],

@@ -1,20 +1,20 @@
 <?php
 /**
- * Inbound: pull purchase orders PunchoutFrog received (PEPPOL Order / cXML
+ * Inbound: pull purchase orders Peppler received (PEPPOL Order / cXML
  * OrderRequest, already normalized) and create WooCommerce orders from them.
  * Runs hourly via cron, or on demand from the settings page.
  */
 
 defined('ABSPATH') || exit;
 
-class PF_Inbound
+class Peppler_Inbound
 {
-    const RECEIVED_META = '_punchoutfrog_received_id';
+    const RECEIVED_META = '_peppler_received_id';
 
-    /** @var PF_Settings */
+    /** @var Peppler_Settings */
     private $settings;
 
-    /** @var PF_Client */
+    /** @var Peppler_Client */
     private $client;
 
     public function __construct($settings, $client)
@@ -22,8 +22,8 @@ class PF_Inbound
         $this->settings = $settings;
         $this->client   = $client;
 
-        add_action('punchoutfrog_sync_inbound', array($this, 'sync'));
-        add_action('admin_post_punchoutfrog_sync', array($this, 'manual_sync'));
+        add_action('peppler_sync_inbound', array($this, 'sync'));
+        add_action('admin_post_peppler_sync', array($this, 'manual_sync'));
     }
 
     public function sync()
@@ -54,13 +54,13 @@ class PF_Inbound
     public function manual_sync()
     {
         if (! current_user_can('manage_woocommerce')) {
-            wp_die(esc_html__('You are not allowed to do this.', 'punchoutfrog'));
+            wp_die(esc_html__('You are not allowed to do this.', 'peppler'));
         }
-        check_admin_referer('punchoutfrog_sync');
+        check_admin_referer('peppler_sync');
 
         $this->sync();
 
-        wp_safe_redirect(admin_url('admin.php?page=punchoutfrog&synced=1'));
+        wp_safe_redirect(admin_url('admin.php?page=peppler&synced=1'));
         exit;
     }
 
@@ -92,20 +92,20 @@ class PF_Inbound
 
         $reference = isset($parsed['order_id']) ? (string) $parsed['order_id'] : '';
         $order->set_customer_note(trim(sprintf(
-            __('Imported from PunchoutFrog. Buyer PO: %s', 'punchoutfrog'),
+            __('Imported from Peppler. Buyer PO: %s', 'peppler'),
             $reference
         )));
 
         if (! empty($missing)) {
-            $order->add_order_note(__('Unmatched lines (no product with that SKU): ', 'punchoutfrog') . implode('; ', $missing));
+            $order->add_order_note(__('Unmatched lines (no product with that SKU): ', 'peppler') . implode('; ', $missing));
         }
 
         $order->update_meta_data(self::RECEIVED_META, (int) $received_id);
-        $order->update_meta_data('_punchoutfrog_format', isset($parsed['format']) ? (string) $parsed['format'] : '');
-        $order->update_meta_data('_punchoutfrog_buyer_po', $reference);
+        $order->update_meta_data('_peppler_format', isset($parsed['format']) ? (string) $parsed['format'] : '');
+        $order->update_meta_data('_peppler_buyer_po', $reference);
 
         $order->calculate_totals();
-        $order->update_status('processing', __('PunchoutFrog inbound import', 'punchoutfrog'));
+        $order->update_status('processing', __('Peppler inbound import', 'peppler'));
         $order->save();
     }
 

@@ -1,8 +1,8 @@
-# PunchoutFrog
+# Peppler
 
 Punch-out (OCI / cXML), PEPPOL punch-out, and **PEPPOL BIS Billing 3.0 e-invoicing** integration service for web shops.
 
-A merchant registers, gets an API key, and either calls the stateless API with cart/invoice data or lets PunchoutFrog broker the punch-out session.
+A merchant registers, gets an API key, and either calls the stateless API with cart/invoice data or lets Peppler broker the punch-out session.
 
 ## Requirements
 
@@ -75,7 +75,7 @@ The seller/supplier defaults to the merchant's account identity; the buyer + lin
 
 ### Inbound purchase orders
 
-After a punch-out, the buyer's approved PO arrives as a separate document — a PEPPOL Order or a cXML OrderRequest. The Access Point delivers it here; PunchoutFrog parses both into one normalized shape the shop can act on.
+After a punch-out, the buyer's approved PO arrives as a separate document — a PEPPOL Order or a cXML OrderRequest. The Access Point delivers it here; Peppler parses both into one normalized shape the shop can act on.
 
 ```
 POST /api/v1/inbound/documents       # raw UBL Order or cXML OrderRequest → parsed + stored
@@ -85,7 +85,7 @@ GET  /api/v1/inbound/orders/{id}     # one received order (normalized + raw payl
 
 ### PEPPOL Access Point (transmission)
 
-PunchoutFrog generates documents; a certified Access Point transmits them. The AP is a swappable backend behind `App\Services\Peppol\AccessPoint\AccessPointClient`:
+Peppler generates documents; a certified Access Point transmits them. The AP is a swappable backend behind `App\Services\Peppol\AccessPoint\AccessPointClient`:
 - `PEPPOL_AP_DRIVER=log` (default) — a stub that logs, never transmits.
 - `PEPPOL_AP_DRIVER=http` + `PEPPOL_AP_BASE_URL`/`PEPPOL_AP_API_KEY` — `HttpAccessPoint`, a template to adapt to your provider's API.
 
@@ -96,7 +96,7 @@ PunchoutFrog generates documents; a certified Access Point transmits them. The A
 
 ## Integrations
 
-- `integrations/woocommerce/punchoutfrog/` — reference **WooCommerce plugin**: captures the punch-out session, adds a "Transfer cart" button, and syncs inbound POs into WooCommerce orders. Written for PHP 7.4+ (WordPress compatibility). It's the shop-side mapper; the API does the document work.
+- `integrations/woocommerce/peppler/` — reference **WooCommerce plugin**: captures the punch-out session, adds a "Transfer cart" button, and syncs inbound POs into WooCommerce orders. Written for PHP 7.4+ (WordPress compatibility). It's the shop-side mapper; the API does the document work.
 
 ## Tests
 
